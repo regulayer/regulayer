@@ -7,9 +7,11 @@ Validates that SDK never crashes user code and handles failures gracefully.
 import pytest
 import time
 from unittest.mock import Mock, patch
-from regulayer import trace, configure
-from regulayer.hasher import HashingError
-from regulayer.client import BackendClient, get_client
+import importlib
+trace_module = importlib.import_module("regulayer_legacy.trace")
+from regulayer_legacy import trace, configure
+from regulayer_legacy.hasher import HashingError
+from regulayer_legacy.client import BackendClient, get_client
 
 
 @pytest.fixture(autouse=True)
@@ -31,7 +33,7 @@ class TestSDKNeverCrashesUserCode:
         def mock_hash_error(data):
             raise HashingError("Test hashing error")
         
-        monkeypatch.setattr("regulayer.trace.hash_data", mock_hash_error)
+        monkeypatch.setattr(trace_module, "hash_data", mock_hash_error)
         
         # User code should complete normally
         result = None
@@ -54,7 +56,7 @@ class TestSDKNeverCrashesUserCode:
         mock_client = Mock(spec=BackendClient)
         mock_client.submit_event = Mock(side_effect=Exception("Network error"))
         
-        monkeypatch.setattr("regulayer.trace.get_client", lambda: mock_client)
+        monkeypatch.setattr(trace_module, "get_client", lambda: mock_client)
         
         # User code should complete normally
         result = None
@@ -141,7 +143,7 @@ class TestQueueOverflow:
     def test_queue_drops_oldest_on_overflow(self, monkeypatch):
         """Queue should drop oldest events when full."""
         # Create client with very small queue
-        from regulayer.client import BackendClient
+        from regulayer_legacy.client import BackendClient
         
         client = BackendClient(queue_size=2)
         
@@ -245,7 +247,7 @@ class TestConfigurationErrors:
     
     def test_missing_api_key_validation(self):
         """Missing API key should be caught during validation, not crash user code."""
-        from regulayer.config import get_config
+        from regulayer_legacy.config import get_config
         
         # Temporarily clear API key
         config = get_config()

@@ -6,7 +6,7 @@ Validates strict canonicalization and determinism guarantees.
 
 import pytest
 from datetime import datetime, timezone, timedelta
-from regulayer.hasher import hash_data, hash_list, verify_hash, HashingError
+from regulayer_legacy.hasher import hash_data, hash_list, verify_hash, HashingError
 
 
 class TestDeterministicHashing:
