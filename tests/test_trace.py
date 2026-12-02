@@ -8,9 +8,11 @@ import pytest
 import time
 from datetime import datetime
 from unittest.mock import Mock, patch, MagicMock
-from regulayer import trace, configure
-from regulayer.hasher import hash_data
-from regulayer.client import BackendClient
+import importlib
+trace_module = importlib.import_module("regulayer_legacy.trace")
+from regulayer_legacy import trace, configure
+from regulayer_legacy.hasher import hash_data
+from regulayer_legacy.client import BackendClient
 
 
 @pytest.fixture(autouse=True)
@@ -30,7 +32,7 @@ def mock_client(monkeypatch):
     mock.submit_event = Mock()
     
     # Patch get_client to return our mock
-    monkeypatch.setattr("regulayer.trace.get_client", lambda: mock)
+    monkeypatch.setattr(trace_module, "get_client", lambda: mock)
     
     return mock
 

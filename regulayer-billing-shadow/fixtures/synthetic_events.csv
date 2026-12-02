@@ -1,0 +1,5 @@
+event_id,customer_id,tenant_id,meter_name,window_start,window_end,duration,configured_quota,observed_allowed,observed_billable_seconds,observed_quota_seconds,service,worker
+clean-001,alpha,,synthetic_runtime,2026-01-01T00:00:00+00:00,2026-01-01T00:00:10.001000+00:00,10.001,20,true,10.001,10.001,synthetic-api,worker-a
+clean-001,alpha,,synthetic_runtime,2026-01-01T00:00:00+00:00,2026-01-01T00:00:10.001000+00:00,10.001,20,true,10.001,10.001,synthetic-api,worker-a
+round-105,alpha,,synthetic_runtime,2026-01-01T00:00:20.000000+00:00,2026-01-01T00:00:30.500000+00:00,10.5,20,true,10.500,20.501,synthetic-api,worker-b
+precise-1999999,,tenant-a,synthetic_runtime,2026-01-01T00:00:40.000001+00:00,2026-01-01T00:00:42.000000+00:00,1.999999,20,true,2.000,22.501,synthetic-worker,worker-c

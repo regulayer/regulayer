@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "synthetic-seconds-v1",
+  "meters": {
+    "synthetic_runtime": {
+      "unit": "seconds",
+      "duration_rounding": {"mode": "half_up", "places": 3},
+      "billable_rounding": {"mode": "half_up", "places": 3},
+      "quota": {
+        "window": {"kind": "fixed_duration", "seconds": 60, "boundary": "start_inclusive_end_exclusive"},
+        "usage_basis": "billable_seconds",
+        "ordering": "window_start_then_event_id",
+        "admission": "allow_if_usage_plus_event_lte_limit"
+      }
+    }
+  }
+}
